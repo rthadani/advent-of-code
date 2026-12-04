@@ -1,8 +1,6 @@
 const std = @import("std");
 const Allocator = std.mem.Allocator;
 
-const Point = struct { u64, u64 };
-
 pub fn main(init: std.process.Init) !void {
     const io = init.io;
     const gpa = init.gpa;
@@ -60,6 +58,7 @@ fn findRotatedSquares(gpa: Allocator, rows: []const []const u8) !u64 {
             const dy = b[1] - a[1];
             if (dx == 0 and dy == 0) continue;
             // Rotating the edge a to b by 90 degrees gives the other two corners.
+            // a = (1,0) (0, 1) (2,1) (1,2)
             if (isMarkAt(rows, a[0] - dy, a[1] + dx) and isMarkAt(rows, b[0] - dy, b[1] + dx)) count += 1;
         }
     }
